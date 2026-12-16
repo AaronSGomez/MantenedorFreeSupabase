@@ -15,11 +15,13 @@
   --ink-muted: #7A7E89;
   --ink-inverse: #FAF8F5;
 
-  /* Verde Tech (reemplaza al naranja high) */
-  --accent-tech: #059669;
-  --accent-tech-bright: #10B981;
-  --accent-tech-hover: #047857;
-  --accent-tech-soft: rgba(16, 185, 129, 0.12);
+  /* Verde Tech Intenso */
+  --accent-tech: #00D964;
+  --accent-tech-bright: #00FF7B;
+  --accent-tech-hover: #00B853;
+  --accent-tech-text: #009E49;
+  --accent-tech-ink: #031A0D;
+  --accent-tech-soft: rgba(0, 217, 100, 0.16);
   --accent-amber: #D97706;
   --accent-cyan: #0284C7;
   --accent-red: #DC2626;
@@ -51,10 +53,12 @@ html.dark {
   --ink-muted: #6B7080;
   --ink-inverse: #0C0D10;
 
-  --accent-tech: #10B981;
-  --accent-tech-bright: #34D399;
-  --accent-tech-hover: #059669;
-  --accent-tech-soft: rgba(16, 185, 129, 0.16);
+  --accent-tech: #00FF88;
+  --accent-tech-bright: #00FF88;
+  --accent-tech-hover: #00D973;
+  --accent-tech-text: #00FF88;
+  --accent-tech-ink: #03140B;
+  --accent-tech-soft: rgba(0, 255, 136, 0.16);
 
   --border-strong: #F4F3EF;
   --border-subtle: #272B36;
@@ -122,7 +126,7 @@ body {
   height: 9px;
   border-radius: 50%;
   background: var(--accent-tech-bright);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.28), 0 0 10px var(--accent-tech-bright);
   animation: pulse-dot 2.5s infinite;
   flex-shrink: 0;
 }
@@ -147,19 +151,15 @@ body {
 
 .brand-badge {
   background: var(--accent-tech);
-  color: #FFFFFF;
+  color: var(--accent-tech-ink);
   font-size: 0.65rem;
   font-family: var(--font-mono);
   padding: 0.15rem 0.5rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   text-transform: uppercase;
-}
-
-html.dark .brand-badge {
-  color: #06140E;
 }
 
 .masthead-controls {
@@ -218,20 +218,16 @@ html.dark .brand-badge {
 
 .btn-primary-tech {
   background: var(--accent-tech);
-  color: #FFFFFF;
+  color: var(--accent-tech-ink);
   border-color: var(--border-strong);
   box-shadow: 3px 3px 0 var(--border-strong);
 }
 
-html.dark .btn-primary-tech {
-  color: #06140E;
-}
-
 .btn-primary-tech:hover:not(:disabled) {
   background: var(--accent-tech-hover);
-  color: #FFFFFF;
+  color: var(--accent-tech-ink);
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--border-strong);
+  box-shadow: 4px 4px 0 var(--border-strong), 0 0 16px var(--accent-tech-soft);
 }
 
 .btn-primary-tech:disabled {
@@ -284,6 +280,11 @@ html.dark .btn-primary-tech {
 .hero-main-title .tech-highlight {
   color: var(--accent-tech);
   display: inline-block;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+html.dark .hero-main-title .tech-highlight {
+  text-shadow: 0 0 24px rgba(0, 255, 136, 0.28);
 }
 
 .hero-abstract {
@@ -349,7 +350,7 @@ html.dark .btn-primary-tech {
 }
 
 .telemetry-value.accent-tech {
-  color: var(--accent-tech);
+  color: var(--accent-tech-text);
 }
 
 /* -----------------------------------------------------------------------------
@@ -396,11 +397,7 @@ html.dark .btn-primary-tech {
 
 .tech-tab-btn.active {
   background: var(--accent-tech);
-  color: #FFFFFF;
-}
-
-html.dark .tech-tab-btn.active {
-  color: #06140E;
+  color: var(--accent-tech-ink);
 }
 
 /* -----------------------------------------------------------------------------
@@ -441,7 +438,7 @@ html.dark .tech-tab-btn.active {
 
 .tech-badge-green {
   background: var(--accent-tech-soft);
-  color: var(--accent-tech);
+  color: var(--accent-tech-text);
   border-color: var(--accent-tech);
 }
 
