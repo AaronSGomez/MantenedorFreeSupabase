@@ -534,9 +534,9 @@ html.dark .hero-main-title .tech-highlight {
 
 .manual-col-aside {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--accent-tech);
-  padding: 1.35rem 1.5rem;
+  border: 2px solid var(--border-strong);
+  box-shadow: 5px 5px 0 var(--border-strong);
+  padding: 1.5rem;
 }
 
 .manual-console-panel {
@@ -569,8 +569,8 @@ html.dark .hero-main-title .tech-highlight {
 
 #component-manual header.manual-intro-header {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--accent-tech);
+  border: 2px solid var(--border-strong);
+  box-shadow: 5px 5px 0 var(--border-strong);
   padding: 1.75rem 2rem;
   margin-bottom: 0.75rem;
 }
