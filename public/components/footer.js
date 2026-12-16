@@ -18,7 +18,10 @@ function renderFooter(containerId) {
           </p>
           <p style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-top: 1.25rem;">
             Licencia MIT &bull; Desarrollado por
-            <a href="https://aaronsgomez.es" target="_blank" rel="noopener noreferrer" style="color: var(--accent-tech-text); font-weight: 700; text-decoration: underline;">Aarón Gómez</a>
+            <a href="https://aaronsgomez.es" target="_blank" rel="noopener noreferrer" style="color: var(--accent-tech-text); font-weight: 700; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.35rem;">
+              <img src="/favicon.png" alt="Bandera Pirata Aarón Gómez" style="width: 16px; height: 16px; object-fit: contain; vertical-align: middle;">
+              <span>Aarón Gómez</span>
+            </a>
             &bull; 2026
           </p>
         </div>
@@ -49,6 +52,7 @@ function renderFooter(containerId) {
           <ul class="footer-link-list">
             <li>
               <a href="https://aaronsgomez.es" target="_blank" rel="noopener noreferrer">
+                <img src="/favicon.png" alt="Bandera Pirata Aarón Gómez" style="width: 18px; height: 18px; object-fit: contain;">
                 <span>aaronsgomez.es &rarr;</span>
               </a>
             </li>
