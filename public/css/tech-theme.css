@@ -1,0 +1,533 @@
+/* =============================================================================
+   SUPALIVE // SISTEMA DE DISEÑO EDITORIAL INDUSTRIAL (TECH GREEN EDITION)
+   Basado en la arquitectura visual de server_print (Swiss-Industrial Editorial)
+   ============================================================================= */
+
+:root {
+  /* Paleta Cromática "Technical Warm Paper" */
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F0EDE6;
+  --bg-surface: #FFFFFF;
+  --bg-code: #141519;
+
+  --ink-primary: #121316;
+  --ink-secondary: #4A4D55;
+  --ink-muted: #7A7E89;
+  --ink-inverse: #FAF8F5;
+
+  /* Verde Tech (reemplaza al naranja high) */
+  --accent-tech: #059669;
+  --accent-tech-bright: #10B981;
+  --accent-tech-hover: #047857;
+  --accent-tech-soft: rgba(16, 185, 129, 0.12);
+  --accent-amber: #D97706;
+  --accent-cyan: #0284C7;
+  --accent-red: #DC2626;
+
+  --border-strong: #121316;
+  --border-subtle: #DFD9CE;
+  --border-grid: rgba(18, 19, 22, 0.08);
+
+  /* Tipografías */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark {
+  --bg-primary: #0C0D10;
+  --bg-secondary: #14161B;
+  --bg-surface: #191B22;
+  --bg-code: #070709;
+
+  --ink-primary: #F4F3EF;
+  --ink-secondary: #A6AAB5;
+  --ink-muted: #6B7080;
+  --ink-inverse: #0C0D10;
+
+  --accent-tech: #10B981;
+  --accent-tech-bright: #34D399;
+  --accent-tech-hover: #059669;
+  --accent-tech-soft: rgba(16, 185, 129, 0.16);
+
+  --border-strong: #F4F3EF;
+  --border-subtle: #272B36;
+  --border-grid: rgba(244, 243, 239, 0.06);
+}
+
+/* -----------------------------------------------------------------------------
+   BASE & GRID ARQUITECTÓNICO
+   ----------------------------------------------------------------------------- */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100%;
+  background-image:
+    linear-gradient(var(--border-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+}
+
+/* -----------------------------------------------------------------------------
+   MASTHEAD / BARRA TÉCNICA SUPERIOR
+   ----------------------------------------------------------------------------- */
+.masthead-bar {
+  background: var(--bg-surface);
+  border-bottom: 2px solid var(--border-strong);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.system-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  min-width: 0;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-tech-bright);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  animation: pulse-dot 2.5s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.7; }
+}
+
+.brand-logotype {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-primary);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-badge {
+  background: var(--accent-tech);
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  padding: 0.15rem 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  text-transform: uppercase;
+}
+
+html.dark .brand-badge {
+  color: #06140E;
+}
+
+.masthead-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn {
+  background: var(--bg-secondary);
+  color: var(--ink-primary);
+  border: 2px solid var(--border-strong);
+  padding: 0.45rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+/* -----------------------------------------------------------------------------
+   BOTONES INDUSTRIALES
+   ----------------------------------------------------------------------------- */
+.btn-industrial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-industrial-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.74rem;
+}
+
+.btn-primary-tech {
+  background: var(--accent-tech);
+  color: #FFFFFF;
+  border-color: var(--border-strong);
+  box-shadow: 3px 3px 0 var(--border-strong);
+}
+
+html.dark .btn-primary-tech {
+  color: #06140E;
+}
+
+.btn-primary-tech:hover:not(:disabled) {
+  background: var(--accent-tech-hover);
+  color: #FFFFFF;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--border-strong);
+}
+
+.btn-primary-tech:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-outline-tech {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-outline-tech:hover:not(:disabled) {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--accent-tech);
+}
+
+/* -----------------------------------------------------------------------------
+   HERO EDITORIAL & PANEL DE TELEMETRÍA
+   ----------------------------------------------------------------------------- */
+.hero-editorial-wrap {
+  border-bottom: 2px solid var(--border-strong);
+  background: transparent;
+}
+
+.hero-editorial {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2.75rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.hero-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.85rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin: 1rem 0 1.25rem;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.hero-main-title .tech-highlight {
+  color: var(--accent-tech);
+  display: inline-block;
+}
+
+.hero-abstract {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.telemetry-board {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  padding: 1.5rem;
+  box-shadow: 6px 6px 0 var(--border-strong);
+}
+
+.telemetry-board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--border-subtle);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.telemetry-row:last-child {
+  border-bottom: none;
+}
+
+.telemetry-label {
+  color: var(--ink-secondary);
+}
+
+.telemetry-value {
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-align: right;
+}
+
+.telemetry-value.accent-tech {
+  color: var(--accent-tech);
+}
+
+/* -----------------------------------------------------------------------------
+   PESTAÑAS DE NAVEGACIÓN INDUSTRIALES
+   ----------------------------------------------------------------------------- */
+.tech-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 4px 4px 0 var(--border-strong);
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.tech-tab-btn {
+  padding: 0.85rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--ink-secondary);
+  border: none;
+  border-right: 2px solid var(--border-strong);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tech-tab-btn:last-child {
+  border-right: none;
+}
+
+.tech-tab-btn:hover:not(.active) {
+  background: var(--bg-secondary);
+  color: var(--ink-primary);
+}
+
+.tech-tab-btn.active {
+  background: var(--accent-tech);
+  color: #FFFFFF;
+}
+
+html.dark .tech-tab-btn.active {
+  color: #06140E;
+}
+
+/* -----------------------------------------------------------------------------
+   TARJETAS Y TABLAS INDUSTRIALES
+   ----------------------------------------------------------------------------- */
+.tech-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  padding: 1.5rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.tech-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--border-strong);
+}
+
+.tech-subpanel {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem;
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-secondary);
+  color: var(--ink-primary);
+}
+
+.tech-badge-green {
+  background: var(--accent-tech-soft);
+  color: var(--accent-tech);
+  border-color: var(--accent-tech);
+}
+
+.tech-table-wrap {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 6px 6px 0 var(--border-strong);
+  overflow: hidden;
+}
+
+/* -----------------------------------------------------------------------------
+   ESTILO EDITORIAL PARA EL MANUAL (#component-manual)
+   ----------------------------------------------------------------------------- */
+#component-manual h2,
+#component-manual h3,
+#component-manual h4 {
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+}
+
+#component-manual pre {
+  background: var(--bg-code) !important;
+  color: #F0EDE6 !important;
+  border: 2px solid var(--border-strong) !important;
+  border-left: 4px solid var(--accent-tech-bright) !important;
+  border-radius: 0 !important;
+}
+
+#component-manual .rounded-xl,
+#component-manual .rounded-2xl,
+#component-manual .rounded-3xl {
+  border-radius: 0 !important;
+}
+
+#component-manual .border {
+  border-width: 2px;
+  border-color: var(--border-strong);
+}
+
+#component-manual header {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 6px 6px 0 var(--border-strong);
+  padding: 1.75rem;
+}
+
+#component-manual section {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  padding: 1.75rem;
+  margin-top: 1.75rem !important;
+}
+
+/* -----------------------------------------------------------------------------
+   FOOTER INDUSTRIAL
+   ----------------------------------------------------------------------------- */
+.tech-footer {
+  margin-top: auto;
+  border-top: 2px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  padding: 2.5rem 1.5rem;
+  font-size: 0.8rem;
+}
+
+/* -----------------------------------------------------------------------------
+   RESPONSIVO
+   ----------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hero-editorial {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead-bar {
+    padding: 0.65rem 1rem;
+  }
+  .tech-tab-btn {
+    padding: 0.7rem 0.35rem;
+    font-size: 0.7rem;
+  }
+  #component-manual header,
+  #component-manual section {
+    padding: 1.25rem;
+  }
+}

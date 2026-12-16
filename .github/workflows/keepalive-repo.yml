@@ -1,0 +1,25 @@
+name: Keepalive Repo Activity
+
+on:
+  schedule:
+    # Ejecuta el día 1 de cada mes a las 00:00 UTC para evitar que GitHub
+    # desactive los workflows programados tras 60 días sin commits en repos públicos.
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Registrar actividad mensual
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: keepalive repo activity [skip ci]"
+          git push
