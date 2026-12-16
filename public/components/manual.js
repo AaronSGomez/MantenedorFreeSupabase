@@ -18,7 +18,7 @@ function renderManual(containerId) {
           </a>
         </div>
 
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="font-family: var(--font-display);">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase" style="font-family: var(--font-display);">
           Cómo mantener tus bases de datos Supabase activas 24/7 sin coste
         </h2>
 

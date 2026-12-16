@@ -489,11 +489,16 @@ html.dark .hero-main-title .tech-highlight {
 
 .chapter-kicker {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-tech-text);
+  background: #00FF88;
+  color: #03140B;
+  padding: 0.2rem 0.65rem;
+  border: 1.5px solid var(--border-strong);
+  width: fit-content;
+  box-shadow: 2px 2px 0 var(--border-strong);
 }
 
 .chapter-title {
@@ -502,6 +507,7 @@ html.dark .hero-main-title .tech-highlight {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: var(--ink-primary);
 }
 
@@ -520,6 +526,10 @@ html.dark .hero-main-title .tech-highlight {
   font-size: 0.95rem;
   line-height: 1.7;
   color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 5px 5px 0 var(--border-strong);
+  padding: 1.5rem;
 }
 
 .manual-col-aside {
