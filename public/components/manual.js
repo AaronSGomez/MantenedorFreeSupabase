@@ -93,67 +93,70 @@ function renderManual(containerId) {
           Esta es la vía más robusta y económica. No necesitas tener ningún ordenador encendido ni pagar servidores VPS. GitHub Actions ofrece <strong>2.000 minutos mensuales gratuitos</strong> para tareas en la nube, y cada ejecución de Supalive apenas consume 8 segundos.
         </p>
 
-        <!-- Pasos en lista limpia con indicadores -->
-        <div class="space-y-6 pt-2">
+        <!-- Pasos a la izquierda + Consola YAML a la derecha -->
+        <div class="manual-split-grid pt-2">
           
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Haz un Fork o clona el repositorio</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300">
-                Accede al repositorio de código abierto y crea una copia en tu cuenta de GitHub:
-              </p>
-              <div class="pt-1">
-                <a href="https://github.com/AaronSGomez/MantenedorFreeSupabase" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-slate-800 border border-slate-700 text-xs font-mono hover:border-emerald-400 transition-colors max-w-full">
-                  <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span class="truncate">github.com/AaronSGomez/MantenedorFreeSupabase</span>
-                  <svg class="w-3 h-3 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-                </a>
+          <div class="space-y-6">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Haz un Fork o clona el repositorio</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                  Accede al repositorio de código abierto y crea una copia en tu cuenta de GitHub:
+                </p>
+                <div class="pt-1">
+                  <a href="https://github.com/AaronSGomez/MantenedorFreeSupabase" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-slate-800 border border-slate-700 text-xs font-mono hover:border-emerald-400 transition-colors max-w-full">
+                    <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span class="truncate">github.com/AaronSGomez/MantenedorFreeSupabase</span>
+                    <svg class="w-3 h-3 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Guarda tu Secreto Cifrado en GitHub</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  En tu repositorio de GitHub, dirígete a: <strong>Settings</strong> ➔ <strong>Secrets and variables</strong> ➔ <strong>Actions</strong>.<br>
+                  Crea un nuevo secreto haciendo clic en <strong>New repository secret</strong>:
+                </p>
+                <ul class="text-xs sm:text-sm font-mono space-y-1 pl-2 text-slate-700 dark:text-slate-300">
+                  <li>• <b>Nombre del Secreto:</b> <code class="text-emerald-700 dark:text-emerald-400 font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded break-all">SUPABASE_PROJECTS</code></li>
+                  <li>• <b>Valor del Secreto:</b> Pega el arreglo JSON con tus proyectos (ver estructura en el Capítulo 04).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">El flujo ya viene preconfigurado en el repositorio</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  El archivo <code class="text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded break-all">.github/workflows/supabase-keeper.yml</code> define la tarea programada cada 12 horas en la nube, además de <code class="text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded break-all">keepalive-repo.yml</code> para mantener activo el repositorio.
+                </p>
               </div>
             </div>
           </div>
 
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Guarda tu Secreto Cifrado en GitHub</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                En tu repositorio de GitHub, dirígete a: <strong>Settings</strong> ➔ <strong>Secrets and variables</strong> ➔ <strong>Actions</strong>.<br>
-                Crea un nuevo secreto haciendo clic en <strong>New repository secret</strong>:
-              </p>
-              <ul class="text-xs sm:text-sm font-mono space-y-1 pl-2 text-slate-700 dark:text-slate-300">
-                <li>• <b>Nombre del Secreto:</b> <code class="text-emerald-700 dark:text-emerald-400 font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded break-all">SUPABASE_PROJECTS</code></li>
-                <li>• <b>Valor del Secreto:</b> Pega el arreglo JSON con tus proyectos (ver estructura en el Capítulo 04).</li>
-              </ul>
+          <!-- Bloque de Código Contenido en Modo Consola (Derecha) -->
+          <div class="w-full max-w-full manual-console-panel overflow-hidden">
+            <div class="flex items-center justify-between px-3.5 py-2.5 bg-black/60 border-b border-slate-800 text-[11px] font-mono">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="text-slate-200 font-bold truncate">supabase-keeper.yml</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[10px] text-emerald-400 uppercase font-bold hidden sm:inline">YAML // CONSOLE</span>
+                <button onclick="copyCode(this, 'code-yaml-workflow')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-emerald-400 border border-slate-600 text-[11px] flex items-center gap-1 transition-all active:scale-95">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span>Copiar</span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-            <div class="space-y-2 flex-1 min-w-0">
-              <h4 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">El flujo ya viene preconfigurado en el repositorio</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                El archivo <code class="text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded break-all">.github/workflows/supabase-keeper.yml</code> define la tarea programada:
-              </p>
-              
-              <!-- Bloque de Código Contenido con Cabecera y Copia Rápida -->
-              <div class="w-full max-w-full rounded-xl bg-[#090d16] border border-slate-800 overflow-hidden shadow-sm">
-                
-                <div class="flex items-center justify-between px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
-                    <span class="text-slate-300 font-semibold truncate">supabase-keeper.yml</span>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <span class="text-[10px] text-slate-500 uppercase font-bold hidden sm:inline">YAML</span>
-                    <button onclick="copyCode(this, 'code-yaml-workflow')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 text-[11px] flex items-center gap-1 transition-all active:scale-95">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                      <span>Copiar</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="overflow-x-auto custom-scrollbar table-scroll-container w-full max-w-full p-4 font-mono text-xs leading-relaxed">
+            <div class="overflow-x-auto custom-scrollbar table-scroll-container w-full max-w-full p-4 font-mono text-xs leading-relaxed">
 <pre id="code-yaml-workflow"><code class="text-slate-300"><span class="text-slate-500"># .github/workflows/supabase-keeper.yml</span>
 <span class="text-cyan-400">name:</span> Supabase Keep-Alive Ping
 <span class="text-cyan-400">on:</span>
@@ -175,14 +178,11 @@ function renderManual(containerId) {
         <span class="text-cyan-400">env:</span>
           <span class="text-emerald-400">SUPABASE_PROJECTS:</span> \${{ secrets.SUPABASE_PROJECTS }}
         <span class="text-cyan-400">run:</span> npm run ping</code></pre>
-                </div>
+            </div>
 
-                <div class="sm:hidden px-3.5 py-1.5 bg-slate-900/50 border-t border-slate-800 text-[10px] font-mono text-slate-500 flex items-center justify-between">
-                  <span>↔ Desliza el código horizontalmente</span>
-                  <span class="text-cyan-400 font-semibold">YAML</span>
-                </div>
-
-              </div>
+            <div class="sm:hidden px-3.5 py-1.5 bg-black/50 border-t border-slate-800 text-[10px] font-mono text-slate-500 flex items-center justify-between">
+              <span>↔ Desliza el código horizontalmente</span>
+              <span class="text-emerald-400 font-semibold">YAML</span>
             </div>
           </div>
 
@@ -233,28 +233,43 @@ function renderManual(containerId) {
           </h3>
         </div>
 
-        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-          El valor de la variable de entorno <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">SUPABASE_PROJECTS</code> es un arreglo JSON con los proyectos que quieres mantener vivos simultáneamente:
-        </p>
+        <!-- Explicación izquierda + Consola JSON derecha -->
+        <div class="manual-split-grid">
+          <div class="space-y-4">
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+              El valor de la variable de entorno <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">SUPABASE_PROJECTS</code> es un arreglo JSON con los proyectos que quieres mantener vivos simultáneamente:
+            </p>
 
-        <!-- Bloque JSON Contenido con Cabecera y Copia -->
-        <div class="w-full max-w-full rounded-xl bg-[#090d16] border border-slate-800 overflow-hidden shadow-sm">
-          
-          <div class="flex items-center justify-between px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-              <span class="text-slate-300 font-semibold truncate">SUPABASE_PROJECTS.json</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="text-[10px] text-slate-500 uppercase font-bold hidden sm:inline">JSON</span>
-              <button onclick="copyCode(this, 'code-json-projects')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 text-[11px] flex items-center gap-1 transition-all active:scale-95">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                <span>Copiar</span>
-              </button>
+            <div class="p-4 bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+              <div class="font-bold flex items-center gap-2 text-amber-800 dark:text-amber-300">
+                <span>⚠️ Clave para evitar pausas por inactividad de Supabase:</span>
+              </div>
+              <p>
+                Supabase mide únicamente la actividad real en la base de datos <strong>PostgreSQL</strong>. Peticiones a la raíz (<code>/rest/v1/</code>) son rechazadas con HTTP 401 por Kong Gateway al usar claves públicas <code>anon</code>, y no llegan a tocar la base de datos.
+              </p>
+              <p>
+                Para garantizar que el temporizador de 7 días se reinicie, configura siempre <code>"target": "table"</code> con el nombre de una tabla real en <code>"customTable"</code> (por ejemplo: <code>"photos"</code>, <code>"projects"</code>, <code>"invitados"</code>), o utiliza <code>"target": "storage"</code> si prefieres consultar el catálogo de almacenamiento.
+              </p>
             </div>
           </div>
 
-          <div class="overflow-x-auto custom-scrollbar table-scroll-container w-full max-w-full p-4 font-mono text-xs leading-relaxed">
+          <!-- Bloque JSON en Modo Consola (Derecha) -->
+          <div class="w-full max-w-full manual-console-panel overflow-hidden">
+            <div class="flex items-center justify-between px-3.5 py-2.5 bg-black/60 border-b border-slate-800 text-[11px] font-mono">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="text-slate-200 font-bold truncate">SUPABASE_PROJECTS.json</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[10px] text-emerald-400 uppercase font-bold hidden sm:inline">JSON // CONSOLE</span>
+                <button onclick="copyCode(this, 'code-json-projects')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-emerald-400 border border-slate-600 text-[11px] flex items-center gap-1 transition-all active:scale-95">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span>Copiar</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto custom-scrollbar table-scroll-container w-full max-w-full p-4 font-mono text-xs leading-relaxed">
 <pre id="code-json-projects"><code class="text-emerald-300">[
   {
     "name": "Proyecto Producción",
@@ -271,25 +286,13 @@ function renderManual(containerId) {
     "customTable": "photos"
   }
 ]</code></pre>
-          </div>
+            </div>
 
-          <div class="sm:hidden px-3.5 py-1.5 bg-slate-900/50 border-t border-slate-800 text-[10px] font-mono text-slate-500 flex items-center justify-between">
-            <span>↔ Desliza el código horizontalmente</span>
-            <span class="text-emerald-400 font-semibold">JSON</span>
+            <div class="sm:hidden px-3.5 py-1.5 bg-black/50 border-t border-slate-800 text-[10px] font-mono text-slate-500 flex items-center justify-between">
+              <span>↔ Desliza el código horizontalmente</span>
+              <span class="text-emerald-400 font-semibold">JSON</span>
+            </div>
           </div>
-
-        </div>
-
-        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs sm:text-sm space-y-1.5 leading-relaxed">
-          <div class="font-bold flex items-center gap-2 text-amber-800 dark:text-amber-300">
-            <span>⚠️ Clave para evitar pausas por inactividad de Supabase:</span>
-          </div>
-          <p>
-            Supabase mide únicamente la actividad real en la base de datos <strong>PostgreSQL</strong>. Peticiones a la raíz (<code>/rest/v1/</code>) son rechazadas con HTTP 401 por Kong Gateway al usar claves públicas <code>anon</code>, y no llegan a tocar la base de datos.
-          </p>
-          <p>
-            Para garantizar que el temporizador de 7 días se reinicie, configura siempre <code>"target": "table"</code> con el nombre de una tabla real en <code>"customTable"</code> (por ejemplo: <code>"photos"</code>, <code>"projects"</code>, <code>"invitados"</code>), o utiliza <code>"target": "storage"</code> si prefieres consultar el catálogo de almacenamiento. De este modo se ejecuta una consulta SQL real en Postgres, registrando actividad legítima en la telemetría de Supabase.
-          </p>
         </div>
 
         <!-- Guía de Selección sin Riesgos de Tablas -->
@@ -325,20 +328,25 @@ function renderManual(containerId) {
 
           <div class="space-y-3 pt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             
-            <!-- Opción 1: Tabla Mantenedor con RLS (Mejor Solución) -->
-            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
-              <div class="font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-between flex-wrap gap-2">
-                <span>🥇 La Mejor Solución: Crear tabla aislada 'mantenedor' con RLS</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 uppercase">Zero Lateral Movement</span>
+            <!-- Opción 1: Tabla Mantenedor con RLS (Izquierda explicación, Derecha consola SQL) -->
+            <div class="p-4 bg-emerald-500/10 border border-emerald-500/30 manual-split-grid">
+              <div class="space-y-2">
+                <div class="font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-between flex-wrap gap-2">
+                  <span>🥇 La Mejor Solución: Crear tabla aislada 'mantenedor' con RLS</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 uppercase">Zero Lateral Movement</span>
+                </div>
+                <p class="text-xs text-slate-700 dark:text-slate-300">
+                  Aísla el mantenedor al 100% de tus datos de negocio. Crea una tabla inocua con Row Level Security (RLS) habilitado y una política que <strong>solo permite lecturas al rol público <code>anon</code></strong> (sin INSERT, UPDATE ni DELETE).
+                </p>
+                <p class="text-[11px] text-slate-600 dark:text-slate-400">
+                  Incluso vacía (<code>[]</code>), Postgres ejecuta la consulta SQL, registra actividad legítima y reinicia el temporizador de 7 días con <strong>HTTP 200 OK</strong>. En tu JSON solo debes configurar: <code>"customTable": "mantenedor"</code>.
+                </p>
               </div>
-              <p class="text-xs text-slate-700 dark:text-slate-300">
-                Aísla el mantenedor al 100% de tus datos de negocio. Crea una tabla inocua con Row Level Security (RLS) habilitado y una política que <strong>solo permite lecturas al rol público <code>anon</code></strong> (sin INSERT, UPDATE ni DELETE).
-              </p>
-              
-              <div class="w-full rounded-lg bg-[#090d16] border border-slate-800 overflow-hidden shadow-sm mt-2">
-                <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[10px] font-mono">
-                  <span class="text-slate-300 font-semibold">Supabase SQL Editor</span>
-                  <button onclick="copyCode(this, 'code-sql-mantenedor')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 text-[10px] flex items-center gap-1 transition-all active:scale-95">
+
+              <div class="w-full manual-console-panel overflow-hidden">
+                <div class="flex items-center justify-between px-3 py-2 bg-black/60 border-b border-slate-800 text-[10px] font-mono">
+                  <span class="text-slate-200 font-bold">Supabase SQL Editor</span>
+                  <button onclick="copyCode(this, 'code-sql-mantenedor')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-emerald-400 border border-slate-600 text-[10px] flex items-center gap-1 transition-all active:scale-95">
                     <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                     <span>Copiar SQL</span>
                   </button>
@@ -353,10 +361,6 @@ CREATE POLICY "Permitir solo lectura para mantenedor"
 ON public.mantenedor FOR SELECT TO anon USING (true);</code></pre>
                 </div>
               </div>
-
-              <p class="text-[11px] text-slate-600 dark:text-slate-400">
-                Incluso vacía (<code>[]</code>), Postgres ejecuta la consulta SQL, registra actividad legítima y reinicia el temporizador de 7 días con <strong>HTTP 200 OK</strong>. En tu JSON solo debes configurar: <code>"customTable": "mantenedor"</code>.
-              </p>
             </div>
 
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">

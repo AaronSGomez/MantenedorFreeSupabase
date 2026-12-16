@@ -453,14 +453,13 @@ html.dark .hero-main-title .tech-highlight {
 }
 
 /* -----------------------------------------------------------------------------
-   ESTILO EDITORIAL PARA EL MANUAL (#component-manual) — GRID DE 2 COLUMNAS
+   ESTILO EDITORIAL PARA EL MANUAL (#component-manual)
    ----------------------------------------------------------------------------- */
 #component-manual > article {
   max-width: 100% !important;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
   padding-bottom: 1.5rem;
 }
 
@@ -469,8 +468,21 @@ html.dark .hero-main-title .tech-highlight {
   min-width: 0;
 }
 
-#component-manual > article > header {
-  grid-column: 1 / -1;
+.manual-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.manual-split-grid > * {
+  min-width: 0;
+}
+
+.manual-console-panel {
+  background: var(--bg-code) !important;
+  border: 2px solid var(--border-strong) !important;
+  box-shadow: 5px 5px 0 var(--border-strong);
 }
 
 #component-manual h2,
@@ -488,6 +500,11 @@ html.dark .hero-main-title .tech-highlight {
   border-radius: 0 !important;
   overflow-x: auto;
   max-width: 100%;
+}
+
+.manual-console-panel pre {
+  border: none !important;
+  border-left: 4px solid var(--accent-tech-bright) !important;
 }
 
 #component-manual .rounded-xl,
@@ -544,7 +561,7 @@ html.dark .hero-main-title .tech-highlight {
     gap: 2rem;
     padding: 2rem 1.25rem;
   }
-  #component-manual > article {
+  .manual-split-grid {
     grid-template-columns: 1fr;
   }
 }
