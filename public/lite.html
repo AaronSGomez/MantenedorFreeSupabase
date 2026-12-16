@@ -249,19 +249,12 @@
 
   </main>
 
-  <!-- Footer Técnico Lite -->
-  <footer class="tech-footer">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs">
-      <div class="flex items-center gap-2.5">
-        <span class="brand-logotype" style="font-size: 0.95rem;">SUPALIVE//LITE</span>
-        <span class="tech-badge tech-badge-green">KEEP-ALIVE</span>
-      </div>
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <a href="https://supabase.com/docs/guides/platform/pausing" target="_blank" class="btn-industrial btn-industrial-sm btn-outline-tech">Docs Supabase ↗</a>
-        <a href="/" class="btn-industrial btn-industrial-sm btn-primary-tech">Guía Completa →</a>
-      </div>
-    </div>
-  </footer>
+  <!-- Colofón Editorial Lite -->
+  <div id="component-footer"></div>
+  <script src="/components/footer.js"></script>
+  <script>
+    if (typeof renderFooter === 'function') renderFooter('component-footer');
+  </script>
 
   <!-- Toasts -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none max-w-[90vw]"></div>
