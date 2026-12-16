@@ -278,13 +278,16 @@ body {
 }
 
 .hero-main-title .tech-highlight {
-  color: var(--accent-tech);
+  color: #00E676;
+  -webkit-text-stroke: 1.5px var(--border-strong);
+  text-shadow: 3px 3px 0 var(--border-strong);
   display: inline-block;
-  text-shadow: 0 0 1px rgba(0, 0, 0, 0.25);
 }
 
 html.dark .hero-main-title .tech-highlight {
-  text-shadow: 0 0 24px rgba(0, 255, 136, 0.28);
+  color: #00FF88;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 24px rgba(0, 255, 136, 0.35);
 }
 
 .hero-abstract {
@@ -450,8 +453,26 @@ html.dark .hero-main-title .tech-highlight {
 }
 
 /* -----------------------------------------------------------------------------
-   ESTILO EDITORIAL PARA EL MANUAL (#component-manual)
+   ESTILO EDITORIAL PARA EL MANUAL (#component-manual) — GRID DE 2 COLUMNAS
    ----------------------------------------------------------------------------- */
+#component-manual > article {
+  max-width: 100% !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+  padding-bottom: 1.5rem;
+}
+
+#component-manual > article > * {
+  margin-top: 0 !important;
+  min-width: 0;
+}
+
+#component-manual > article > header {
+  grid-column: 1 / -1;
+}
+
 #component-manual h2,
 #component-manual h3,
 #component-manual h4 {
@@ -465,6 +486,8 @@ html.dark .hero-main-title .tech-highlight {
   border: 2px solid var(--border-strong) !important;
   border-left: 4px solid var(--accent-tech-bright) !important;
   border-radius: 0 !important;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 #component-manual .rounded-xl,
@@ -482,14 +505,22 @@ html.dark .hero-main-title .tech-highlight {
   background: var(--bg-surface);
   border: 2px solid var(--border-strong);
   box-shadow: 6px 6px 0 var(--border-strong);
-  padding: 1.75rem;
+  padding: 1.75rem 2rem;
 }
 
 #component-manual section {
   background: var(--bg-surface);
   border: 2px solid var(--border-strong);
+  box-shadow: 5px 5px 0 var(--border-strong);
   padding: 1.75rem;
-  margin-top: 1.75rem !important;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#component-manual section:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--border-strong);
 }
 
 /* -----------------------------------------------------------------------------
@@ -512,6 +543,9 @@ html.dark .hero-main-title .tech-highlight {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 2rem 1.25rem;
+  }
+  #component-manual > article {
+    grid-template-columns: 1fr;
   }
 }
 
