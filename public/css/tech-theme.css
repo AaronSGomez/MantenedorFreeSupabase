@@ -542,7 +542,6 @@ html.dark .hero-main-title .tech-highlight {
 .manual-console-panel {
   background: var(--bg-code) !important;
   border: 2px solid var(--border-strong) !important;
-  border-left: 4px solid #00FF88 !important;
   box-shadow: 5px 5px 0 #00FF88;
 }
 
